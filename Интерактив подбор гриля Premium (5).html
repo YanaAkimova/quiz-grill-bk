@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Подбор гриля Broil King</title>
+  <style>
+    :root{
+      --bg0:#0b0b10;
+      --bg1:#17101a;
+      --card:#0f1218;
+      --card2:#151827;
+      --text:#ffffff;
+      --muted:rgba(255,255,255,.92);
+
+      /* ярко-оранжевые + белые акценты */
+      --gold:#ff8a1a;
+      --gold2:#ffd2a3;
+      --blue:#ffffff;
+      --blue2:#ffe9cf;
+      --accent:#ff7a00;
+      --accent2:#ff3d00;
+
+      --line:rgba(255,255,255,.16);
+      --shadow: 0 18px 55px rgba(0,0,0,.55);
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 20% -10%, rgba(245,206,134,.26) 0%, rgba(245,206,134,0) 55%),
+                  radial-gradient(900px 500px at 95% 10%, rgba(125,230,255,.22) 0%, rgba(125,230,255,0) 55%),
+                  linear-gradient(135deg, var(--bg0) 0%, var(--bg1) 100%);
+      min-height:100svh;
+      display:block;
+      color:var(--text);
+      padding: calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
+      overflow-x:hidden;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .container{
+      width:100%;
+      max-width:480px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.04) 100%);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius:26px;
+      box-shadow: var(--shadow);
+      overflow:auto;
+      overflow-y:auto;
+      -webkit-overflow-scrolling: touch;
+      max-height: 100svh;
+      animation: rise .5s ease-out;
+      position:relative;
+      scroll-behavior: auto;
+    }
+
+    /* Фоновое изображение (из вашего файла) с прозрачностью */
+    .hero-bg{
+      position:absolute;
+      inset:-10px;
+      background-image: url('69c3d3e6d0d2ebc7427780aa');
+      background-size: cover;
+      background-position: center;
+      opacity: .34;
+      filter: saturate(1.18) contrast(1.08) brightness(1.06) blur(0px);
+      transform: scale(1.02);
+      pointer-events:none;
+      z-index:0;
+    }
+
+    .hero-overlay{
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(720px 260px at 20% 0%, rgba(245,206,134,.26), rgba(0,0,0,0) 60%),
+        radial-gradient(620px 240px at 95% 10%, rgba(125,230,255,.22), rgba(0,0,0,0) 55%),
+        linear-gradient(180deg, rgba(7,7,8,.06) 0%, rgba(7,7,8,.56) 72%);
+      pointer-events:none;
+      z-index:1;
+    }
+
+    .container:before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: radial-gradient(600px 200px at 50% 0%, rgba(245,206,134,.30), rgba(245,206,134,0) 60%),
+                  radial-gradient(540px 260px at 100% 0%, rgba(125,230,255,.24), rgba(125,230,255,0) 55%);
+      pointer-events:none;
+      filter: blur(0px);
+      opacity:.80;
+      z-index:1;
+    }
+
+    /* Огонь и угли */
+    .fire-layer{
+      position:absolute;
+      left:0;
+      right:0;
+      bottom:-28px;
+      height:250px;
+      z-index:1;
+      pointer-events:none;
+      opacity:1.42;
+      mix-blend-mode:screen;
+    }
+
+    .fire-layer .flame{
+      position:absolute;
+      left:50%;
+      bottom:30px;
+      width:280px;
+      height:200px;
+      transform:translateX(-50%);
+      border-radius: 50% 50% 46% 46% / 62% 62% 38% 38%;
+      background:
+        radial-gradient(closest-side at 50% 92%, rgba(255,205,90,1), rgba(255,205,90,0) 70%),
+        radial-gradient(closest-side at 50% 70%, rgba(255,120,35,.82), rgba(255,120,35,0) 68%),
+        radial-gradient(closest-side at 50% 45%, rgba(255,165,60,.34), rgba(255,165,60,0) 60%);
+      filter: blur(.12px) saturate(2.45) brightness(1.60) contrast(1.10);
+      animation: flameFlicker 1.95s infinite ease-in-out;
+    }
+
+    .fire-layer .flame:before{
+      content:"";
+      position:absolute;
+      inset:14px 46px auto;
+      height:148px;
+      border-radius: 50% 50% 55% 55% / 60% 60% 40% 40%;
+      background:
+        radial-gradient(closest-side at 50% 100%, rgba(255,238,165,.96), rgba(255,238,165,0) 74%),
+        radial-gradient(closest-side at 50% 62%, rgba(255,150,60,.46), rgba(255,150,60,0) 72%);
+      filter: blur(.40px) saturate(1.15);
+      opacity:1;
+      animation: flameFlicker2 1.48s infinite ease-in-out;
+    }
+
+    .fire-layer .flame:after{
+      content:"";
+      position:absolute;
+      left:50%;
+      bottom:-10px;
+      width:210px;
+      height:170px;
+      transform:translateX(-50%);
+      border-radius: 50% 50% 45% 45% / 64% 64% 36% 36%;
+      background:
+        radial-gradient(closest-side at 50% 80%, rgba(255,110,20,.70), rgba(255,110,20,0) 72%),
+        radial-gradient(closest-side at 50% 55%, rgba(255,190,80,.78), rgba(255,190,80,0) 62%);
+      filter: blur(1.0px) saturate(1.10);
+      opacity:.70;
+      animation: flameDrift 1.18s infinite ease-in-out;
+    }
+
+    .fire-layer .embers{
+      position:absolute;
+      left:-16px;
+      right:-16px;
+      bottom:0;
+      height:155px;
+      background:
+        /* угли */
+        radial-gradient(circle at 8% 88%, rgba(35,12,6,.98) 0 4px, rgba(0,0,0,0) 5px),
+        radial-gradient(circle at 18% 80%, rgba(120,55,10,.98) 0 3px, rgba(0,0,0,0) 4px),
+        radial-gradient(circle at 30% 92%, rgba(35,12,6,.98) 0 4px, rgba(0,0,0,0) 5px),
+        radial-gradient(circle at 44% 80%, rgba(255,165,60,.95) 0 2px, rgba(0,0,0,0) 3px),
+        radial-gradient(circle at 56% 92%, rgba(35,12,6,.98) 0 4px, rgba(0,0,0,0) 5px),
+        radial-gradient(circle at 66% 82%, rgba(255,120,20,.90) 0 3px, rgba(0,0,0,0) 4px),
+        radial-gradient(circle at 78% 91%, rgba(35,12,6,.98) 0 3px, rgba(0,0,0,0) 4px),
+        radial-gradient(circle at 92% 80%, rgba(255,210,120,.92) 0 2px, rgba(0,0,0,0) 3px),
+        /* горячий ореол */
+        radial-gradient(65% 95% at 50% 100%, rgba(255,122,0,.35), rgba(0,0,0,0) 72%);
+      opacity:1;
+      animation: embersFlicker 1.18s infinite ease-in-out;
+      filter: blur(.05px) saturate(2.20) brightness(1.70);
+    }
+
+    .fire-layer .embers:before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        /* искры и белое свечение */
+        radial-gradient(circle at 12% 90%, rgba(255,210,170,.95) 0 2px, rgba(0,0,0,0) 3px),
+        radial-gradient(circle at 24% 74%, rgba(255,255,255,.85) 0 1px, rgba(0,0,0,0) 2px),
+        radial-gradient(circle at 38% 86%, rgba(255,170,70,.88) 0 2px, rgba(0,0,0,0) 3px),
+        radial-gradient(circle at 54% 76%, rgba(255,230,190,.85) 0 1px, rgba(0,0,0,0) 2px),
+        radial-gradient(circle at 70% 92%, rgba(255,165,60,.92) 0 2px, rgba(0,0,0,0) 3px),
+        radial-gradient(circle at 88% 78%, rgba(255,255,255,.78) 0 1px, rgba(0,0,0,0) 2px);
+      opacity:.95;
+      animation: embersDrift 0.95s infinite ease-in-out;
+      filter: blur(.15px);
+    }
+
+    @keyframes rise{
+      from{opacity:0; transform: translateY(18px) scale(.98)}
+      to{opacity:1; transform: translateY(0) scale(1)}
+    }
+
+    .header{
+      position:relative;
+      padding:22px 22px 16px;
+      z-index:2;
+      background:
+        radial-gradient(900px 240px at 20% 0%, rgba(214,180,106,.18), rgba(214,180,106,0) 55%),
+        radial-gradient(700px 240px at 95% 0%, rgba(56,189,248,.14), rgba(56,189,248,0) 55%),
+        linear-gradient(180deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,.03) 100%);
+      border-bottom: 1px solid rgba(255,255,255,.10);
+    }
+
+    .header-row{
+      display:flex;
+      align-items:stretch;
+      justify-content:center;
+      gap:14px;
+      flex-direction:column;
+    }
+
+    .hero-plaque{
+      width:100%;
+      padding:16px 16px 14px;
+      border-radius:20px;
+      background: linear-gradient(180deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,.03) 100%);
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 18px 60px rgba(0,0,0,.35);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero-plaque:before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background:
+        radial-gradient(620px 120px at 20% 0%, rgba(214,180,106,.28), rgba(214,180,106,0) 55%),
+        radial-gradient(520px 110px at 95% 10%, rgba(56,189,248,.22), rgba(56,189,248,0) 55%);
+      opacity: .8;
+      pointer-events:none;
+    }
+
+    .hero-plaque-inner{
+      position:relative;
+      z-index:1;
+    }
+
+    .hero-plaque-title{
+      font-size:20.5px;
+      font-weight:950;
+      letter-spacing:.2px;
+      line-height:1.18;
+      text-shadow: 0 16px 45px rgba(0,0,0,.50);
+    }
+
+    .hero-plaque-sub{
+      margin-top:7px;
+      font-size:12.5px;
+      color: rgba(244,244,247,.72);
+      line-height:1.35;
+    }
+
+    .inline-cta{
+      margin-top:12px;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 12px;
+      border-radius:999px;
+      text-decoration:none;
+      font-weight:900;
+      letter-spacing:.2px;
+      background: linear-gradient(135deg, rgba(255,122,0,.25) 0%, rgba(255,255,255,.12) 100%);
+      border: 1px solid rgba(255,255,255,.16);
+      color: rgba(244,244,247,.95);
+      box-shadow: 0 18px 55px rgba(255,122,0,.18);
+      transition: transform .18s ease, filter .18s ease, border-color .18s ease;
+    }
+
+    .inline-cta:before{
+      content:"";
+      width:10px;
+      height:10px;
+      border-radius:999px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.85), rgba(255,255,255,.08) 45%),
+                  linear-gradient(135deg, rgba(214,180,106,.95), rgba(56,189,248,.9));
+      box-shadow: 0 0 0 4px rgba(214,180,106,.10);
+    }
+
+    .inline-cta:hover{
+      transform: translateY(-1px);
+      filter: saturate(1.1);
+      border-color: rgba(214,180,106,.35);
+    }
+
+    .title{
+      text-align:left;
+      margin-top:10px;
+    }
+
+    .title h1{
+      font-size:18px;
+      font-weight:850;
+      letter-spacing:.2px;
+    }
+
+    .title p{
+      margin-top:6px;
+      font-size:12.5px;
+      color:var(--muted);
+      line-height:1.4;
+    }
+
+    .progress{
+      margin-top:16px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+
+    .progress-bar{
+      flex:1;
+      height:6px;
+      border-radius:999px;
+      background: rgba(255,255,255,.10);
+      overflow:hidden;
+      position:relative;
+      border: 1px solid rgba(255,255,255,.08);
+    }
+
+    .progress-bar.active{
+      background: linear-gradient(90deg, rgba(255,122,0,.98) 0%, rgba(255,255,255,.92) 100%);
+      box-shadow: 0 0 0 1px rgba(255,122,0,.25), 0 10px 25px rgba(255,122,0,.12);
+    }
+
+    .content{
+      padding:22px 18px 18px;
+      background: linear-gradient(180deg, rgba(0,0,0,.00) 0%, rgba(0,0,0,.08) 100%);
+      position:relative;
+      z-index:2;
+    }
+
+    .question{
+      display:none;
+      animation: fade .28s ease-out;
+    }
+    .question.active{display:block}
+
+    @keyframes fade{
+      from{opacity:0; transform: translateY(6px)}
+      to{opacity:1; transform: translateY(0)}
+    }
+
+    @keyframes flameFlicker{
+      0%,100%{transform:translateX(-50%) scaleX(1) scaleY(1); opacity:1; filter: blur(.18px) brightness(1.62)}
+      30%{transform:translateX(-50%) scaleX(.96) scaleY(1.07); opacity:1; filter: blur(.30px) brightness(1.78)}
+      60%{transform:translateX(-50%) scaleX(1.05) scaleY(.98); opacity:.92; filter: blur(.38px) brightness(1.35)}
+    }
+
+    @keyframes flameFlicker2{
+      0%,100%{transform:scaleX(1) scaleY(1); opacity:.90}
+      50%{transform:scaleX(.98) scaleY(1.06); opacity:1}
+    }
+
+    @keyframes flameDrift{
+      0%,100%{transform:translateX(-50%) translateY(0) scale(1); opacity:.55}
+      50%{transform:translateX(-50%) translateY(-6px) scale(1.02); opacity:.76}
+    }
+
+    @keyframes embersFlicker{
+      0%,100%{transform:translateY(0) scale(1); opacity:.98}
+      50%{transform:translateY(-10px) scale(1.05); opacity:1}
+    }
+
+    @keyframes embersDrift{
+      0%,100%{transform:translateX(-2px) translateY(0); opacity:.48}
+      50%{transform:translateX(3px) translateY(-12px); opacity:.98}
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      .fire-layer, .fire-layer *{animation:none !important}
+    }
+
+    .qmeta{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:10px;
+    }
+
+    .qtag{
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:.9px;
+      color: rgba(214,180,106,.95);
+      font-weight:800;
+    }
+
+    .qhint{
+      font-size:11px;
+      color: rgba(244,244,247,.62);
+    }
+
+    .question h2{
+      font-size:20px;
+      font-weight:880;
+      line-height:1.25;
+      margin-bottom:16px;
+    }
+
+    .options{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      margin-bottom:18px;
+    }
+
+    .option{
+      background: linear-gradient(180deg, rgba(255,255,255,.06) 0%, rgba(255,255,255,.03) 100%);
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius:16px;
+      padding:14px 14px;
+      cursor:pointer;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .option:before{
+      content:"";
+      position:absolute;
+      inset:-1px;
+      background: radial-gradient(450px 90px at 20% 0%, rgba(214,180,106,.18), rgba(214,180,106,0) 60%),
+                  radial-gradient(450px 110px at 100% 10%, rgba(56,189,248,.16), rgba(56,189,248,0) 55%);
+      opacity:0;
+      transition: opacity .18s ease;
+      pointer-events:none;
+    }
+
+    .option:hover{
+      transform: translateY(-1px);
+      border-color: rgba(240,199,123,.58);
+      box-shadow: 0 18px 45px rgba(0,0,0,.42);
+    }
+
+    .option:hover:before{opacity:1}
+
+    .option .label{
+      font-size:15px;
+      font-weight:750;
+      color: rgba(244,244,247,.95);
+      position:relative;
+      z-index:1;
+      padding-right: 28px;
+      line-height:1.25;
+    }
+
+    .option.selected{
+      border-color: rgba(255,140,0,.65);
+      background: linear-gradient(180deg, rgba(255,140,0,.20) 0%, rgba(255,255,255,.05) 100%);
+      box-shadow: 0 18px 45px rgba(255,140,0,.10);
+    }
+
+    .option.selected:after{
+      content:"✓";
+      position:absolute;
+      right:14px;
+      top:50%;
+      transform: translateY(-50%);
+      width:26px;
+      height:26px;
+      border-radius:999px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: rgba(255,140,0,.20);
+      border: 1px solid rgba(255,140,0,.50);
+      color: rgba(255,140,0,.98);
+      font-weight:900;
+      z-index:2;
+      box-shadow: 0 10px 25px rgba(255,140,0,.14);
+    }
+
+    .footer-actions{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+      margin-top:10px;
+    }
+
+    .btn{
+      border:none;
+      border-radius:14px;
+      padding:14px 14px;
+      font-weight:850;
+      letter-spacing:.2px;
+      cursor:pointer;
+      text-decoration:none;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      transition: transform .18s ease, filter .18s ease;
+      min-height:48px;
+    }
+
+    .btn-secondary{
+      background: rgba(255,255,255,.08);
+      color: rgba(244,244,247,.92);
+      border: 1px solid rgba(255,255,255,.14);
+    }
+
+    .btn-secondary:hover{transform: translateY(-1px)}
+
+    .btn-primary{
+      flex:1;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      color:white;
+      position:relative;
+      overflow:hidden;
+      box-shadow: 0 24px 70px rgba(255,122,0,.36), 0 0 0 1px rgba(255,122,0,.26) inset;
+    }
+
+    .btn-primary:before{
+      content:"";
+      position:absolute;
+      inset:-40% -60%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.55), rgba(255,255,255,0) 45%);
+      transform: translateX(-25%);
+      opacity:.65;
+      transition: transform .7s ease;
+    }
+
+    .btn-primary:hover{transform: translateY(-2px); filter: saturate(1.08)}
+    .btn-primary:hover:before{transform: translateX(25%)}
+
+    .result{display:none}
+    .result.active{display:block}
+
+    .result-top{
+      margin-top:2px;
+      margin-bottom:14px;
+      text-align:left;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius:16px;
+      padding:14px 14px;
+    }
+
+    .result-badge{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      color: rgba(214,180,106,.98);
+      font-weight:900;
+      letter-spacing:.3px;
+      font-size:12px;
+      text-transform:uppercase;
+    }
+
+    .discount{
+      margin-top:12px;
+      background: linear-gradient(135deg, rgba(255,140,0,.22) 0%, rgba(255,45,85,.10) 100%);
+      border: 1px solid rgba(255,140,0,.35);
+      border-radius:14px;
+      padding:12px 12px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .discount strong{
+      color: rgba(241,211,154,.98);
+      font-size:14px;
+    }
+
+    .result-title{
+      margin-top:12px;
+      font-size:22px;
+      font-weight:950;
+      line-height:1.2;
+    }
+
+    .result-sub{
+      margin-top:8px;
+      color: rgba(244,244,247,.72);
+      font-size:13.5px;
+      line-height:1.45;
+    }
+
+    .result-block{
+      margin-top:12px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius:16px;
+      padding:14px 14px;
+    }
+
+    .result-block h3{
+      font-size:12px;
+      color: rgba(244,244,247,.70);
+      text-transform:uppercase;
+      letter-spacing:.9px;
+      font-weight:900;
+      margin-bottom:10px;
+    }
+
+    .client-tips{
+      margin-top:12px;
+      padding:12px 12px;
+      border-radius:14px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.10);
+    }
+
+    .client-tips p{
+      font-size:13px;
+      line-height:1.45;
+      color: rgba(244,244,247,.78);
+    }
+
+    .client-tips .tips-strong{
+      color: rgba(241,211,154,.98);
+      font-weight:900;
+    }
+
+    .client-tips .price-link{
+      display:inline-flex;
+      margin-top:10px;
+      text-decoration:none;
+      font-weight:950;
+      letter-spacing:.2px;
+      color: rgba(244,244,247,.95);
+      padding:10px 12px;
+      border-radius:999px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: linear-gradient(135deg, rgba(255,140,0,.18) 0%, rgba(14,165,233,.14) 100%);
+      box-shadow: 0 18px 55px rgba(0,0,0,.25);
+      transition: transform .18s ease, filter .18s ease, border-color .18s ease;
+    }
+
+    .client-tips .price-link:hover{
+      transform: translateY(-1px);
+      filter: saturate(1.08);
+      border-color: rgba(214,180,106,.35);
+    }
+
+    .models{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .model-item{
+      border-radius:14px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      padding:12px 12px;
+      font-weight:820;
+      color: rgba(244,244,247,.96);
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      line-height:1.3;
+    }
+
+    .model-item .check{
+      flex:0 0 auto;
+      width:22px;
+      height:22px;
+      border-radius:999px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: rgba(214,180,106,.12);
+      border: 1px solid rgba(214,180,106,.30);
+      color: rgba(241,211,154,.98);
+      font-weight:1000;
+      margin-top:1px;
+      box-shadow: 0 16px 40px rgba(214,180,106,.08);
+    }
+
+    .bot-row{
+      margin-top:14px;
+      display:flex;
+      gap:10px;
+    }
+
+    .bot-row .btn-secondary{flex:0 0 120px}
+
+    @media (max-width: 410px){
+      .container{border-radius:20px}
+      .header{padding:18px 16px 12px}
+      .content{padding:18px 14px 14px}
+      .question h2{font-size:18.5px}
+      .option .label{font-size:14.5px}
+      .hero-plaque{padding:14px 14px 12px}
+      .hero-plaque-title{font-size:19px}
+      .inline-cta{padding:10px 12px}
+    }
+
+    /* Убираем выделение при тапах */
+    .option, .btn, a, select, input{ -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+
+    <div class="fire-layer" aria-hidden="true">
+      <div class="flame"></div>
+      <div class="embers"></div>
+    </div>
+
+    <div class="header">
+      <div class="header-row">
+        <div class="hero-plaque">
+          <div class="hero-plaque-inner">
+            <div class="hero-plaque-title">Подбор идеального гриля за 3 вопроса</div>
+            <div class="hero-plaque-sub">Ответьте на 3 коротких вопроса и получите 2–3 подходящих модели.</div>
+
+            <a class="inline-cta" href="https://go.mkitchen.ru/stock">посмотреть товары по акции</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress" id="progress">
+        <div class="progress-bar active" data-step="1"></div>
+        <div class="progress-bar" data-step="2"></div>
+        <div class="progress-bar" data-step="3"></div>
+      </div>
+    </div>
+
+    <div class="content">
+      <!-- Вопрос 1 -->
+      <div class="question active" id="question-1">
+        <div class="qmeta">
+          <div class="qtag">Вопрос 1 из 3</div>
+          <div class="qhint">Выбор влияет на мощность и размер</div>
+        </div>
+        <h2>Сколько человек вы готовите чаще всего?</h2>
+        <div class="options">
+          <div class="option" onclick="selectOption(1, '2-4 человека', event)">
+            <div class="label">2–4 человека</div>
+          </div>
+          <div class="option" onclick="selectOption(1, '5-8 человек', event)">
+            <div class="label">5–8 человек</div>
+          </div>
+          <div class="option" onclick="selectOption(1, 'более 8 человек', event)">
+            <div class="label">Более 8 человек</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Вопрос 2 -->
+      <div class="question" id="question-2">
+        <div class="qmeta">
+          <div class="qtag">Вопрос 2 из 3</div>
+          <div class="qhint">Подбираем по удобству размещения</div>
+        </div>
+        <h2>Где будет стоять гриль?</h2>
+        <div class="options">
+          <div class="option" onclick="selectOption(2, 'На балконе', event)">
+            <div class="label">На балконе</div>
+          </div>
+          <div class="option" onclick="selectOption(2, 'Во дворе частного дома', event)">
+            <div class="label">Во дворе частного дома</div>
+          </div>
+          <div class="option" onclick="selectOption(2, 'На террасе', event)">
+            <div class="label">На террасе</div>
+          </div>
+          <div class="option" onclick="selectOption(2, 'В беседке', event)">
+            <div class="label">В беседке</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Вопрос 3 -->
+      <div class="question" id="question-3">
+        <div class="qmeta">
+          <div class="qtag">Вопрос 3 из 3</div>
+          <div class="qhint">Подбираем комплектацию под бюджет</div>
+        </div>
+        <h2>Какой бюджет комфортен?</h2>
+        <div class="options">
+          <div class="option" onclick="selectOption(3, 'до 50 000 руб.', event)">
+            <div class="label">До 50 000 руб.</div>
+          </div>
+          <div class="option" onclick="selectOption(3, '50 000–100 000 руб.', event)">
+            <div class="label">50 000–100 000 руб.</div>
+          </div>
+          <div class="option" onclick="selectOption(3, 'более 200 000 руб.', event)">
+            <div class="label">Более 200 000 руб.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Результат -->
+      <div class="result" id="result">
+        <div class="result-top">
+          <div class="result-badge">Премиальный подбор ✅</div>
+          <div class="result-title">Ваш идеальный гриль</div>
+          <div class="result-sub">На основе ваших ответов мы собрали лучшие модели Broil King под ваши условия.</div>
+
+          <div class="discount">
+            <div style="width:38px;height:38px;border-radius:14px;background:rgba(255,140,0,.15);display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,140,0,.30);font-size:18px;">%</div>
+            <div>
+              <div style="font-size:12px;color:rgba(241,211,154,.92);font-weight:900;letter-spacing:.6px;text-transform:uppercase;">Выгода по акции</div>
+              <strong>Скидка -15% на все модели</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-block">
+          <h3>Рекомендации</h3>
+          <div class="models" id="recommendations"></div>
+
+          <div id="client-tips" class="client-tips" aria-live="polite"></div>
+        </div>
+
+        <div class="bot-row">
+          <button class="btn btn-secondary" onclick="restart()">Заново</button>
+          <a class="btn btn-primary" href="https://max.ru/id6315022930_1_bot">Перейти в бот</a>
+        </div>
+      </div>
+    </div>
+
+  <script>
+    let currentQuestion = 1;
+    const answers = {};
+
+    const recommendations = {
+      '2-4 человека': {
+        'На балконе': {
+          'до 50 000 руб.': ['Broil King Crown 490', 'Broil King Baron 490'],
+          '50 000–100 000 руб.': ['Broil King Baron 490 IR Shadow', 'Broil King Regal S 590 IR'],
+          'более 200 000 руб.': ['Broil King Regal S 590 IR', 'Broil King Crown 490']
+        },
+        'Во дворе частного дома': {
+          'до 50 000 руб.': ['Broil King Crown 490', 'Broil King Baron 490'],
+          '50 000–100 000 руб.': ['Broil King Baron 490 IR Shadow', 'Broil King Regal S 590 IR'],
+          'более 100 000 руб.': ['Broil King Regal S 590 IR', 'Broil King Crown 490']
+        },
+        'На террасе': {
+          'до 50 000 руб.': ['Broil King Crown 490', 'Broil King Baron 490'],
+          '50 000–100 000 руб.': ['Broil King Regal S 590 IR', 'Broil King Baron 490 IR Shadow'],
+          'более 100 000 руб.': ['Broil King Regal S 590 IR', 'Broil King Crown 490']
+        },
+        'В беседке': {
+          'до 50 000 руб.': ['Broil King Baron 490', 'Broil King Crown 490'],
+          '50 000–100 000 руб.': ['Broil King Baron 490 IR Shadow', 'Broil King Regal S 590 IR'],
+          'более 100 000 руб.': ['Broil King Regal S 590 IR', 'Broil King Crown 490']
+        }
+      },
+      '5-8 человек': {
+        'На балконе': {
+          'до 50 000 руб.': ['Broil King Baron 490', 'Broil King Crown 490'],
+          '50 000–100 000 руб.': ['Broil King Regal S 590 IR', 'Broil King Baron 490 IR Shadow'],
+          'более 100 000 руб.': ['Broil King Regal S 590 IR', 'Broil King Crown 490']
+        },
+        'Во дворе частного дома': {
+          'до 50 000 руб.': ['Broil King Baron 490', 'Broil King Crown 490'],
+          '50 000–100 000 руб.': ['Broil King Regal S 590 IR', 'Broil King Baron 490 IR Shadow'],
+          'более 100 000 руб.': ['Broil King Regal S 590 IR', 'Broil King Crown 490']
+        },
+        'На террасе': {
+          'до 50 000 руб.': ['Broil King Baron 490', 'Broil King Crown 490'],
+          '50 000–100 000 руб.': ['Broil King Regal S 590 IR', 'Broil King Baron 490 IR Shadow'],
+          'более 100 000 руб.': ['Broil King Regal S 590 IR', 'Broil King Crown 490']
+        },
+        'В беседке': {
+          'до 50 000 руб.': ['Broil King Baron 490', 'Broil King Crown 490'],
+          '50 000–100 000 руб.': ['Broil King Regal S 590 IR', 'Broil King Baron 490 IR Shadow'],
+          'более 100 000 руб.': ['Broil King Regal S 590 IR', 'Broil King Crown 490']
+        }
+      },
+      'более 8 человек': {
+        'На балконе': {
+          'до 50 000 руб.': ['Broil King Regal S 590 IR', 'Broil King Baron 490 IR Shadow'],
+          '50 000–100 000 руб.': ['Broil King Regal S 590 IR', 'Broil King Crown 490'],
+          'более 100 000 руб.': ['Broil King Regal S 590 IR', 'Broil King Crown 490']
+        },
+        'Во дворе частного дома': {
+          'до 50 000 руб.': ['Broil King Regal S 590 IR', 'Broil King Baron 490 IR Shadow'],
+          '50 000–100 000 руб.': ['Broil King Regal S 590 IR', 'Broil King Crown 490'],
+          'более 100 000 руб.': ['Broil King Regal S 590 IR', 'Broil King Crown 490']
+        },
+        'На террасе': {
+          'до 50 000 руб.': ['Broil King Baron 490 IR Shadow', 'Broil King Regal S 590 IR'],
+          '50 000–100 000 руб.': ['Broil King Regal S 590 IR', 'Broil King Crown 490'],
+          'более 100 000 руб.': ['Broil King Regal S 590 IR', 'Broil King Crown 490']
+        },
+        'В беседке': {
+          'до 50 000 руб.': ['Broil King Regal S 590 IR', 'Broil King Baron 490 IR Shadow'],
+          '50 000–100 000 руб.': ['Broil King Regal S 590 IR', 'Broil King Crown 490'],
+          'более 100 000 руб.': ['Broil King Regal S 590 IR', 'Broil King Crown 490']
+        }
+      }
+    };
+
+    function getClientTips(){
+      const people = answers[1];
+      const place = answers[2];
+      const budget = answers[3];
+
+      let budgetTip = '';
+      if (budget === 'до 50 000 руб.'){
+        budgetTip = 'Для старта выбирайте компактную модель с оптимальным размером решётки: так будет комфортно готовить без переплаты.';
+      } else if (budget === '50 000–100 000 руб.'){
+        budgetTip = 'Бюджет позволяет взять гриль с более стабильным розжигом и удобной регулировкой — будет проще готовить на регулярной основе.';
+      } else {
+        budgetTip = 'Премиальный уровень: можно ориентироваться на расширенную комплектацию, максимум удобства и уверенный запас по мощности.';
+      }
+
+      let placeTip = '';
+      if (place === 'На балконе'){
+        placeTip = 'Для балкона важны габариты и удобство размещения — подойдёт более компактная компоновка.';
+      } else if (place === 'Во дворе частного дома'){
+        placeTip = 'Во дворе удобно выбирать гриль “с запасом” по мощности — больше сценариев готовки и стабильный нагрев.';
+      } else if (place === 'На террасе'){
+        placeTip = 'На террасе лучше держать фокус на комфорте и равномерности прогрева, чтобы блюда получались одинаково вкусными.';
+      } else {
+        placeTip = 'В беседке выбирайте вариант с продуманной логикой нагрева и устойчивой фиксацией — чтобы готовка была без лишних пауз.';
+      }
+
+      const isBig = people === 'более 8 человек';
+
+      const recipeSmall = `
+        <div style="margin-top:10px;">
+          <div style="font-weight:950; color: rgba(241,211,154,.98);">Рецепт для небольшой компании (2–8)</div>
+          <div style="margin-top:6px; color: rgba(244,244,247,.82); line-height:1.45;">
+            <b>Ужин-ассорти на гриле:</b> курица/индейка + овощной микс.
+            <br/>
+            1) Быстро обжарьте с двух сторон, затем доведите до готовности.
+            <br/>
+            2) Овощи переворачивайте 1 раз, чтобы остались сочными.
+            <br/>
+            3) Подавайте с соусом — можно прогреть на гриле 1–2 минуты.
+          </div>
+        </div>
+      `;
+
+      const recipeBig = `
+        <div style="margin-top:10px;">
+          <div style="font-weight:950; color: rgba(241,211,154,.98);">Рецепт для большой компании (9+)</div>
+          <div style="margin-top:6px; color: rgba(244,244,247,.82); line-height:1.45;">
+            <b>Семейный гриль-стол:</b> 2 вида мяса/птицы + овощи.
+            <br/>
+            1) Разнесите блюда по зонам решётки: сильный жар для корочки, средний — для доведения.
+            <br/>
+            2) Соус и гарнир приготовьте заранее, чтобы не было очередей.
+            <br/>
+            3) Снимайте партиями, пока гости ждут — вкус будет ровным.
+          </div>
+        </div>
+      `;
+
+      const recipeBlock = isBig ? recipeBig : recipeSmall;
+      const defaultGuests = people === '2-4 человека' ? 4 : (people === '5-8 человек' ? 8 : 12);
+      const setDefault = isBig ? 'big' : 'small';
+
+      return `
+        <p>
+          <span class="tips-strong">Сценарий:</span> ${escapeHtml(place)} · чаще готовите на ${escapeHtml(people)} · бюджет: ${escapeHtml(budget)}.
+          <br/>
+          ${budgetTip}
+          <br/>
+          ${placeTip}
+        </p>
+
+        ${recipeBlock}
+
+        <div style="margin-top:12px; padding:12px 12px; border-radius:14px; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.10);">
+          <div style="font-weight:950; color: rgba(241,211,154,.98);">Калькулятор порций</div>
+          <div style="margin-top:6px; color: rgba(244,244,247,.78); font-size:13px; line-height:1.35;">
+            Введите количество гостей — подставим ориентировочные граммовки для ужина на гриле.
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:10px; margin-top:10px;">
+            <label style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+              <span style="color: rgba(244,244,247,.82); font-weight:800; font-size:13px;">Сет</span>
+              <select id="portionSet" style="flex:0 0 auto; width: 180px; background: rgba(255,255,255,.06); color: rgba(244,244,247,.95); border: 1px solid rgba(255,255,255,.14); border-radius:12px; padding:10px 10px; font-weight:800;">
+                <option value="small" ${setDefault === 'small' ? 'selected' : ''}>Для небольшой компании</option>
+                <option value="big" ${setDefault === 'big' ? 'selected' : ''}>Для большой компании</option>
+              </select>
+            </label>
+
+            <label style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+              <span style="color: rgba(244,244,247,.82); font-weight:800; font-size:13px;">Гостей</span>
+              <input id="portionGuests" type="number" min="1" step="1" value="${defaultGuests}" style="flex:0 0 auto; width: 180px; background: rgba(255,255,255,.06); color: rgba(244,244,247,.95); border: 1px solid rgba(255,255,255,.14); border-radius:12px; padding:10px 10px; font-weight:900;" />
+            </label>
+          </div>
+
+          <div style="margin-top:12px; padding-top:10px; border-top: 1px solid rgba(255,255,255,.10); color: rgba(244,244,247,.88); font-size:13px; line-height:1.5;">
+            <div>• Мясо/рыба: <b><span id="portionMeat">—</span></b></div>
+            <div>• Овощи: <b><span id="portionVeg">—</span></b></div>
+            <div>• Соус: <b><span id="portionSauce">—</span></b></div>
+            <div>• Гарнир/хлеб: <b><span id="portionSide">—</span></b></div>
+          </div>
+        </div>
+
+        <a class="price-link" href="https://mkitchen.ru/catalog/grili/gazovyie-grili/" target="_blank" rel="noopener">Посмотреть цены на газовые грили</a>
+      `;
+    }
+
+    function initPortionsCalculator(){
+      const setEl = document.getElementById('portionSet');
+      const guestsEl = document.getElementById('portionGuests');
+      const meatEl = document.getElementById('portionMeat');
+      const vegEl = document.getElementById('portionVeg');
+      const sauceEl = document.getElementById('portionSauce');
+      const sideEl = document.getElementById('portionSide');
+
+      if (!setEl || !guestsEl || !meatEl || !vegEl || !sauceEl || !sideEl) return;
+
+      const gramMap = {
+        // ориентиры на 1 персону
+        small: { meat: 350, veg: 300, sauce: 70, side: 150 },
+        big: { meat: 300, veg: 350, sauce: 80, side: 160 }
+      };
+
+      function formatGrams(g){
+        const n = Number(g);
+        if (!Number.isFinite(n) || n <= 0) return '0 г';
+        if (n >= 1000) {
+          const kg = n / 1000;
+          const rounded = kg >= 10 ? Math.round(kg) : Math.round(kg * 10) / 10;
+          return `${rounded} кг`;
+        }
+        return `${Math.round(n)} г`;
+      }
+
+      function update(){
+        const setKey = setEl.value;
+        const guests = Math.max(1, Math.round(Number(guestsEl.value) || 1));
+        const grams = gramMap[setKey] || gramMap.small;
+
+        meatEl.textContent = formatGrams(grams.meat * guests);
+        vegEl.textContent = formatGrams(grams.veg * guests);
+        sauceEl.textContent = formatGrams(grams.sauce * guests);
+        sideEl.textContent = formatGrams(grams.side * guests);
+      }
+
+      setEl.addEventListener('change', update);
+      guestsEl.addEventListener('input', update);
+      update();
+    }
+
+    function setProgress(step){
+      const bars = document.querySelectorAll('.progress-bar');
+      bars.forEach((bar, idx) => {
+        const barStep = idx + 1;
+        if (barStep <= step) bar.classList.add('active');
+        else bar.classList.remove('active');
+      });
+    }
+
+    function selectOption(questionNum, value, ev){
+      const clicked = ev && ev.currentTarget ? ev.currentTarget : null;
+
+      answers[questionNum] = value;
+
+      document.querySelectorAll(`#question-${questionNum} .option`).forEach(opt => {
+        opt.classList.remove('selected');
+      });
+
+      if (clicked) clicked.classList.add('selected');
+
+      // Мягкая задержка для премиального UX
+      setTimeout(() => {
+        if (questionNum < 3) {
+          currentQuestion = questionNum + 1;
+          showQuestion(currentQuestion);
+          setProgress(currentQuestion);
+        } else {
+          showResult();
+          setProgress(3);
+        }
+      }, 260);
+    }
+
+    function showQuestion(num){
+      document.querySelectorAll('.question').forEach(q => q.classList.remove('active'));
+      const el = document.getElementById(`question-${num}`);
+      if (el) el.classList.add('active');
+      const scroller = document.querySelector('.container');
+      if (scroller && typeof scroller.scrollTo === 'function') {
+        scroller.scrollTo({ top: 0, behavior: 'auto' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+    }
+
+    function showResult(){
+      document.querySelectorAll('.question').forEach(q => q.classList.remove('active'));
+      const res = document.getElementById('result');
+      if (res) res.classList.add('active');
+
+      const models = recommendations[answers[1]]?.[answers[2]]?.[answers[3]] || [];
+      const container = document.getElementById('recommendations');
+
+      container.innerHTML = models.map(model => `
+        <div class="model-item">
+          <div class="check">✓</div>
+          <div>${escapeHtml(model)}</div>
+        </div>
+      `).join('');
+
+      const tipsEl = document.getElementById('client-tips');
+      if (tipsEl) {
+        tipsEl.innerHTML = getClientTips();
+        initPortionsCalculator();
+      }
+
+      const scroller = document.querySelector('.container');
+      if (scroller && typeof scroller.scrollTo === 'function') {
+        scroller.scrollTo({ top: 0, behavior: 'auto' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+    }
+
+    function restart(){
+      currentQuestion = 1;
+      for (const k in answers) delete answers[k];
+
+      document.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+
+      const res = document.getElementById('result');
+      if (res) res.classList.remove('active');
+
+      showQuestion(1);
+      setProgress(1);
+    }
+
+    function escapeHtml(str){
+      return String(str)
+        .replaceAll('&','&amp;')
+        .replaceAll('<','&lt;')
+        .replaceAll('>','&gt;')
+        .replaceAll('"','&quot;')
+        .replaceAll("'",'&#039;');
+    }
+
+    // Стартовый прогресс
+    setProgress(1);
+  </script>
+<script>window.parent.postMessage({ action: "ready" }, "*"); 
+ 
+window.console = new Proxy(console, {
+  get(target, prop) {
+    if (['log', 'warn', 'error'].includes(prop)) {
+      return new Proxy(target[prop], {
+        apply(fn, thisArg, args) {
+          fn.apply(thisArg, args);
+          window.parent.postMessage({ action: 'console', 
+            type: prop, 
+            args: args.map((arg) => {
+              try {
+                return JSON.stringify(arg).replace(/^["']|["']$/g, '');
+              } catch (e) {
+                return arg;
+              }
+            }) 
+          }, '*');
+        }
+      });
+    }
+    return target[prop];
+  }
+});
+</script></body>
+</html>
